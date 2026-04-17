@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frostline — Judge Marking Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="header no-print">
+  <div class="header-left">
+    <h1>Judge Marking Sheet</h1>
+    <p>Frostline Logistics · Sustainathon Case Study · Round 1 · Enactus India 2026</p>
+  </div>
+  <div class="header-right" style="align-items: center;">
+    <a href="dashboard.html" class="btn btn-outline" style="border-color: rgba(255,255,255,0.25); color: white; text-decoration: none; margin-right: 4px;">Dashboard</a>
+    <div class="total-badge">
+      <div class="val" id="header-total">0</div>
+      <div class="lbl">/ 20 pts</div>
+    </div>
+  </div>
+</div>
+
+<div class="meta-row no-print">
+  <div class="meta-field">
+    <label>Team Name</label>
+    <select id="team-name" style="font-family: var(--body); font-size: 13px; border: none; border-bottom: 1px solid var(--border); padding: 4px 0; background: transparent; color: var(--ink); outline: none; min-width: 160px; cursor: pointer;">
+      <option value="" disabled selected>Select your team...</option>
+      <option value="Team 1">Team 1</option>
+      <option value="Team 2">Team 2</option>
+      <option value="Team 3">Team 3</option>
+      <option value="Team 4">Team 4</option>
+      <option value="Team 5">Team 5</option>
+      <option value="Team 6">Team 6</option>
+      <option value="Team 7">Team 7</option>
+      <option value="Team 8">Team 8</option>
+      <option value="Team 9">Team 9</option>
+      <option value="Team 10">Team 10</option>
+    </select>
+  </div>
+  <div class="meta-field">
+    <label>Judge</label>
+    <select id="judge-name" style="font-family: var(--body); font-size: 13px; border: none; border-bottom: 1px solid var(--border); padding: 4px 0; background: transparent; color: var(--ink); outline: none; min-width: 160px; cursor: pointer;">
+      <option value="Judge 1">Judge 1</option>
+      <option value="Judge 2">Judge 2</option>
+    </select>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ─── SCORING SUMMARY ─── -->
+<div class="section-block open" id="block-main">
+  <div class="section-head" onclick="toggleBlock('main')">
+    <div class="sh-left">
+      <div class="section-num">1</div>
+      <div>
+        <div class="section-title">SCORING SUMMARY</div>
+        <div class="section-subtitle">Core evaluation parameters</div>
+      </div>
+    </div>
+    <div class="sh-right">
+      <div>
+        <div class="section-score" id="score-main">0</div>
+        <div class="section-max">/ 20 pts</div>
+      </div>
+      <div class="score-bar-wrap"><div class="score-bar" id="bar-main" style="width:0%"></div></div>
+      <div class="toggle-arrow">›</div>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="crit-row">
+      <div class="crit-label">
+        <span class="crit-tag tag-core">Section A</span>
+        <strong>Problem Reading</strong>
+        Did they read it correctly?
+      </div>
+      <div class="score-input-wrap">
+        <div class="score-stepper">
+          <button onclick="adj('a',-1)">−</button>
+          <div class="score-display zero" id="disp-a">0</div>
+          <button onclick="adj('a',1)">+</button>
+        </div>
+        <span class="out">/ 6</span>
+      </div>
+    </div>
+    <div class="crit-row">
+      <div class="crit-label">
+        <span class="crit-tag tag-core">Section B</span>
+        <strong>Recommendation Quality</strong>
+        Are the calls grounded in data?
+      </div>
+      <div class="score-input-wrap">
+        <div class="score-stepper">
+          <button onclick="adj('b',-1)">−</button>
+          <div class="score-display zero" id="disp-b">0</div>
+          <button onclick="adj('b',1)">+</button>
+        </div>
+        <span class="out">/ 6</span>
+      </div>
+    </div>
+    <div class="crit-row">
+      <div class="crit-label">
+        <span class="crit-tag tag-core">Section C</span>
+        <strong>Prioritisation</strong>
+        Are choices sequenced and consistent?
+      </div>
+      <div class="score-input-wrap">
+        <div class="score-stepper">
+          <button onclick="adj('c',-1)">−</button>
+          <div class="score-display zero" id="disp-c">0</div>
+          <button onclick="adj('c',1)">+</button>
+        </div>
+        <span class="out">/ 4</span>
+      </div>
+    </div>
+    <div class="crit-row">
+      <div class="crit-label">
+        <span class="crit-tag tag-core">Section D</span>
+        <strong>Coherence & Self-Awareness</strong>
+        Does the plan know its own limits?
+      </div>
+      <div class="score-input-wrap">
+        <div class="score-stepper">
+          <button onclick="adj('d',-1)">−</button>
+          <div class="score-display zero" id="disp-d">0</div>
+          <button onclick="adj('d',1)">+</button>
+        </div>
+        <span class="out">/ 4</span>
+      </div>
+    </div>
+    <div class="notes-wrap">
+      <div class="notes-label">Judge notes</div>
+      <textarea placeholder="General feedback and observations..."></textarea>
+    </div>
+    <div class="sec-total-strip">
+      <span class="label">Total Score</span>
+      <div class="progress-wrap"><div class="progress-track"><div class="progress-fill" id="prog-main" style="width:0%"></div></div></div>
+      <span class="total-val"><span id="sec-total-main">0</span> / 20</span>
+    </div>
+  </div>
+</div>
+
+<!-- GRAND TOTAL -->
+<div class="grand-card">
+  <div class="gc-left">
+    <h3>Final Score</h3>
+    <p id="gc-team-echo" style="color:rgba(255,255,255,0.4);font-size:13px">— Team not entered —</p>
+    <div id="gc-grade" class="gc-grade" style="margin-top:12px">Not scored</div>
+  </div>
+  <div class="gc-right">
+    <div class="gc-score" id="gc-total">0</div>
+    <div class="gc-denom">/20</div>
+  </div>
+</div>
+
+<div class="action-row no-print">
+  <button class="btn btn-gold" onclick="saveTeamData()">Save Marks</button>
+  <button class="btn btn-outline" onclick="resetAll()">Reset all scores</button>
+  <button class="btn btn-outline" onclick="copyToClipboard()">Copy summary</button>
+  <button class="btn btn-dark" onclick="window.print()">Print / Save PDF</button>
+</div>
+
+<div class="no-print" style="margin-top: 20px; text-align: right;">
+  <a href="dashboard.html" class="btn btn-gold" style="text-decoration:none; display: inline-block; padding: 12px 24px; font-size: 14px;">View Dashboard to View Marks</a>
+</div>
+
+</div><!-- end main -->
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
